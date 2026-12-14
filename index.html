@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -1560,5 +1561,881 @@
                         <label for="registerPassword" class="form-label">Password</label>
                         <div class="input-group has-validation">
                             <span class="input-group-text"><i class="bi bi-lock"></i></span>
-                            <input typ
-                            
+                            <input type="password" class="form-control" id="registerPassword"
+                                   placeholder="Minimal 6 karakter"
+                                   autocomplete="new-password" minlength="6" required>
+                            <button class="btn toggle-password" type="button"
+                                    data-target="registerPassword" aria-label="Lihat password">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <div class="invalid-feedback">Password minimal 6 karakter.</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="registerConfirm" class="form-label">Konfirmasi Password</label>
+                        <div class="input-group has-validation">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input type="password" class="form-control" id="registerConfirm"
+                                   placeholder="Ulangi password"
+                                   autocomplete="new-password" required>
+                            <button class="btn toggle-password" type="button"
+                                    data-target="registerConfirm" aria-label="Lihat password">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <div class="invalid-feedback">Konfirmasi password tidak sama.</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 btn-lg">
+                        <i class="bi bi-person-plus"></i> Daftar
+                    </button>
+                </form>
+
+                <p class="text-center text-secondary mt-4 mb-2">
+                    Sudah punya akun?
+                    <a class="auth-switch" data-switch-to="loginModal">Login di sini</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DASHBOARD ADMIN MODAL (hanya untuk admin) -->
+<div class="modal fade" id="adminModal" tabindex="-1"
+     aria-labelledby="adminTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="adminTitle">
+                    <i class="bi bi-speedometer2"></i> Dashboard Admin - Monitoring
+                </h5>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body">
+                <!-- KARTU STATISTIK -->
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <i class="bi bi-people-fill stat-icon"></i>
+                            <div class="stat-value" id="statUsers">0</div>
+                            <div class="text-secondary small">Total Pengguna</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <i class="bi bi-box-arrow-in-right stat-icon"></i>
+                            <div class="stat-value" id="statLogins">0</div>
+                            <div class="text-secondary small">Total Login</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <i class="bi bi-calendar-check stat-icon"></i>
+                            <div class="stat-value" id="statToday">0</div>
+                            <div class="text-secondary small">Login Hari Ini</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <i class="bi bi-shield-exclamation stat-icon text-danger"></i>
+                            <div class="stat-value" id="statFailed">0</div>
+                            <div class="text-secondary small">Login Gagal</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <i class="bi bi-person-plus-fill stat-icon"></i>
+                            <div class="stat-value" id="statRegisters">0</div>
+                            <div class="text-secondary small">Registrasi Hari Ini</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <i class="bi bi-heart-fill stat-icon text-danger"></i>
+                            <div class="stat-value" id="statLikes">0</div>
+                            <div class="text-secondary small">Total Like</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <div class="stat-card">
+                            <i class="bi bi-trophy-fill stat-icon text-warning"></i>
+                            <div class="stat-value fs-4" id="statTopMovie">-</div>
+                            <div class="text-secondary small">Film Paling Disukai</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAFTAR PENGGUNA -->
+                <h5 class="fw-bold"><i class="bi bi-people"></i> Daftar Pengguna</h5>
+                <div class="table-responsive mb-4">
+                    <table class="table table-striped admin-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Terdaftar</th>
+                                <th>Jumlah Login</th>
+                                <th>Login Terakhir</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- RIWAYAT LOGIN -->
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-clock-history"></i> Riwayat Login Terbaru
+                    </h5>
+                    <button class="btn btn-outline-danger btn-sm" id="clearLogBtn">
+                        <i class="bi bi-trash"></i> Hapus Riwayat
+                    </button>
+                </div>
+                <div class="table-responsive mt-2 mb-4">
+                    <table class="table table-striped admin-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Waktu</th>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loginLogBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- LIKE PER FILM -->
+                <h5 class="fw-bold"><i class="bi bi-heart"></i> Jumlah Like per Film</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped admin-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Film</th>
+                                <th>Jumlah Like</th>
+                            </tr>
+                        </thead>
+                        <tbody id="likeTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NOTIFIKASI (TOAST) -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="authToast" class="toast text-bg-primary border-0" role="status"
+         aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="authToastText">Berhasil.</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                    data-bs-dismiss="toast" aria-label="Tutup"></button>
+        </div>
+    </div>
+</div>
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    /* DATA FILM */
+    const movieData = [
+        {
+            title: "Spider-Man: No Way Home",
+            genre: "Action Adventure Sci-Fi",
+            year: "2021",
+            modal: "spidermanModal"
+        },
+        {
+            title: "Dune",
+            genre: "Adventure Drama Sci-Fi",
+            year: "2021",
+            modal: "duneModal"
+        },
+        {
+            title: "John Wick 4",
+            genre: "Action Crime Thriller",
+            year: "2023",
+            modal: "johnwickModal"
+        },
+        {
+            title: "The Batman",
+            genre: "Action Crime Thriller",
+            year: "2022",
+            modal: "batmanModal"
+        },
+        {
+            title: "Oppenheimer",
+            genre: "Drama History Thriller",
+            year: "2023",
+            modal: "oppenheimerModal"
+        },
+        {
+            title: "Interstellar",
+            genre: "Adventure Drama Sci-Fi",
+            year: "2014",
+            modal: "interstellarModal"
+        },
+        {
+            title: "Top Gun: Maverick",
+            genre: "Action Drama",
+            year: "2022",
+            modal: "topgunModal"
+        },
+        {
+            title: "Avatar: The Way of Water",
+            genre: "Action Adventure Sci-Fi",
+            year: "2022",
+            modal: "avatarModal"
+        }
+    ];
+
+    /* FILTER FILM BERDASARKAN GENRE */
+    function filterMovies(genre, button) {
+        const movies = document.querySelectorAll(".movie-item");
+
+        movies.forEach(function(movie) {
+            const movieGenres = movie.dataset.genre.split(" ");
+
+            if (genre === "all" || movieGenres.includes(genre)) {
+                movie.style.display = "";
+            } else {
+                movie.style.display = "none";
+            }
+        });
+
+        document.querySelectorAll(".genre-btn").forEach(function(btn) {
+            btn.classList.remove("btn-primary");
+            btn.classList.add("btn-outline-light");
+        });
+
+        button.classList.remove("btn-outline-light");
+        button.classList.add("btn-primary");
+    }
+
+    /* FITUR SEARCH */
+    const searchInput = document.getElementById("searchInput");
+    const searchResults = document.getElementById("searchResults");
+    const searchModalElement = document.getElementById("searchModal");
+
+    searchInput.addEventListener("input", function() {
+        const keyword = this.value.trim().toLowerCase();
+        searchResults.replaceChildren();
+
+        if (keyword === "") {
+            const message = document.createElement("p");
+            message.className = "text-secondary";
+            message.textContent = "Masukkan judul film yang ingin dicari.";
+            searchResults.appendChild(message);
+            return;
+        }
+
+        const results = movieData.filter(function(movie) {
+            return movie.title.toLowerCase().includes(keyword) ||
+                   movie.genre.toLowerCase().includes(keyword) ||
+                   movie.year.includes(keyword);
+        });
+
+        if (results.length === 0) {
+            const message = document.createElement("div");
+            message.className = "alert alert-secondary";
+            message.textContent = "Film tidak ditemukan.";
+            searchResults.appendChild(message);
+            return;
+        }
+
+        results.forEach(function(movie) {
+            const item = document.createElement("div");
+            item.className = "search-result";
+
+            const title = document.createElement("strong");
+            title.textContent = movie.title;
+
+            const description = document.createElement("div");
+            description.className = "text-secondary";
+            description.textContent = movie.year + " • " + movie.genre;
+
+            item.appendChild(title);
+            item.appendChild(description);
+
+            item.addEventListener("click", function() {
+                const detailModal = bootstrap.Modal.getOrCreateInstance(
+                    document.getElementById(movie.modal)
+                );
+
+                bootstrap.Modal.getOrCreateInstance(searchModalElement).hide();
+
+                searchModalElement.addEventListener("hidden.bs.modal", function openDetail() {
+                    detailModal.show();
+                }, { once: true });
+            });
+
+            searchResults.appendChild(item);
+        });
+    });
+
+    /* RESET SEARCH SAAT MODAL DITUTUP */
+    searchModalElement.addEventListener("hidden.bs.modal", function() {
+        searchInput.value = "";
+        searchResults.replaceChildren();
+
+        const message = document.createElement("p");
+        message.className = "text-secondary";
+        message.textContent = "Masukkan judul film yang ingin dicari.";
+        searchResults.appendChild(message);
+    });
+
+    /* FITUR WATCH TRAILER YOUTUBE */
+    const trailerModal = document.getElementById("trailerModal");
+    const trailerFrame = document.getElementById("trailerFrame");
+
+    // Tangani semua tombol Watch Trailer, baik dari hero maupun modal Details.
+    // Modal Details ditutup terlebih dahulu agar tidak terjadi modal bertumpuk.
+    document.querySelectorAll("[data-trailer]").forEach(function(button) {
+        button.addEventListener("click", function(event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const url = this.getAttribute("data-trailer");
+            if (!url) return;
+
+            const sourceModal = this.closest(".modal");
+
+            function openTrailer() {
+                trailerFrame.src = url + "?autoplay=1&rel=0";
+                bootstrap.Modal.getOrCreateInstance(trailerModal).show();
+            }
+
+            if (sourceModal && sourceModal !== trailerModal) {
+                sourceModal.addEventListener("hidden.bs.modal", openTrailer, {
+                    once: true
+                });
+                bootstrap.Modal.getOrCreateInstance(sourceModal).hide();
+            } else {
+                openTrailer();
+            }
+        }, true); // capture: cegah Bootstrap membuka modal kedua secara bersamaan
+    });
+
+    // Hentikan video saat modal trailer ditutup.
+    trailerModal.addEventListener("hidden.bs.modal", function() {
+        trailerFrame.src = "";
+    });
+
+    /* =====================================================
+       FITUR LOGIN & REGISTRASI
+       Website ini tidak memiliki server/database, sehingga
+       data akun disimpan di localStorage browser.
+       Catatan: cara ini hanya untuk simulasi/tugas. Website
+       sungguhan wajib memakai server dan password terenkripsi.
+       ===================================================== */
+    const USERS_KEY = "cinimexUsers";        // daftar akun terdaftar
+    const SESSION_KEY = "cinimexLoggedIn";   // akun yang sedang login
+    const LOG_KEY = "cinimexLoginLog";       // riwayat login (untuk admin)
+    const LIKES_KEY = "cinimexLikes";        // data like per film
+
+    /* AKUN ADMIN BAWAAN
+       Website statis tidak punya database, jadi akun admin dibuat
+       otomatis di sini. Ganti email/password sesuai kebutuhan. */
+    const ADMIN_ACCOUNT = {
+        name: "Admin CINIMEX",
+        email: "admin@cinimex.com",
+        password: "admin123",
+        role: "admin"
+    };
+
+    const loginModalElement = document.getElementById("loginModal");
+    const registerModalElement = document.getElementById("registerModal");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+
+    /* Mengambil & menyimpan daftar user */
+    function getUsers() {
+        return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+    }
+
+    function saveUsers(users) {
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    /* Membuat akun admin jika belum ada */
+    function ensureAdminAccount() {
+        const users = getUsers();
+        const adminExists = users.some(function(user) {
+            return user.email === ADMIN_ACCOUNT.email;
+        });
+
+        if (!adminExists) {
+            users.push({
+                name: ADMIN_ACCOUNT.name,
+                email: ADMIN_ACCOUNT.email,
+                password: ADMIN_ACCOUNT.password,
+                role: "admin",
+                createdAt: new Date().toISOString(),
+                loginCount: 0,
+                lastLogin: null
+            });
+            saveUsers(users);
+        }
+    }
+
+    /* Riwayat login */
+    function getLoginLog() {
+        return JSON.parse(localStorage.getItem(LOG_KEY)) || [];
+    }
+
+    function addLoginLog(name, email, success) {
+        const log = getLoginLog();
+        log.push({
+            time: new Date().toISOString(),
+            name: name,
+            email: email,
+            success: success
+        });
+        localStorage.setItem(LOG_KEY, JSON.stringify(log));
+    }
+
+    /* Mengambil user yang sedang login */
+    function getCurrentUser() {
+        return JSON.parse(localStorage.getItem(SESSION_KEY));
+    }
+
+    /* Validasi format email sederhana */
+    function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    /* Menandai input valid / tidak valid (gaya Bootstrap) */
+    function setValid(input, valid) {
+        input.classList.toggle("is-invalid", !valid);
+        input.classList.toggle("is-valid", valid);
+        return valid;
+    }
+
+    /* Menampilkan pesan di dalam modal */
+    function showAlert(id, message, type) {
+        const alertBox = document.getElementById(id);
+        alertBox.className = "alert alert-" + type;
+        alertBox.textContent = message;
+    }
+
+    function hideAlert(id) {
+        document.getElementById(id).className = "alert d-none";
+    }
+
+    /* Menampilkan notifikasi kecil di pojok kanan bawah */
+    function showToast(message) {
+        document.getElementById("authToastText").textContent = message;
+        bootstrap.Toast.getOrCreateInstance(
+            document.getElementById("authToast")
+        ).show();
+    }
+
+    /* Mengubah tampilan navbar sesuai status login */
+    function updateNavbar() {
+        const user = getCurrentUser();
+
+        document.getElementById("loginNavItem").classList.toggle("d-none", !!user);
+        document.getElementById("userNavItem").classList.toggle("d-none", !user);
+
+        if (user) {
+            document.getElementById("userNameNav").textContent = user.name;
+            document.getElementById("userEmailNav").textContent = user.email;
+        }
+
+        /* Menu Dashboard Admin hanya muncul untuk admin */
+        const isAdmin = !!user && user.role === "admin";
+        document.getElementById("adminMenuItem").classList.toggle("d-none", !isAdmin);
+    }
+
+    /* Mengosongkan form saat modal ditutup */
+    function resetForm(form, alertId) {
+        form.reset();
+        form.querySelectorAll(".is-valid, .is-invalid").forEach(function(input) {
+            input.classList.remove("is-valid", "is-invalid");
+        });
+        hideAlert(alertId);
+    }
+
+    loginModalElement.addEventListener("hidden.bs.modal", function() {
+        resetForm(loginForm, "loginAlert");
+    });
+
+    registerModalElement.addEventListener("hidden.bs.modal", function() {
+        resetForm(registerForm, "registerAlert");
+    });
+
+    /* Pindah dari modal login ke registrasi (dan sebaliknya) */
+    document.querySelectorAll(".auth-switch").forEach(function(link) {
+        link.addEventListener("click", function() {
+            const currentModal = this.closest(".modal");
+            const targetModal = document.getElementById(this.dataset.switchTo);
+
+            currentModal.addEventListener("hidden.bs.modal", function() {
+                bootstrap.Modal.getOrCreateInstance(targetModal).show();
+            }, { once: true });
+
+            bootstrap.Modal.getOrCreateInstance(currentModal).hide();
+        });
+    });
+
+    /* Tombol lihat / sembunyikan password */
+    document.querySelectorAll(".toggle-password").forEach(function(button) {
+        button.addEventListener("click", function() {
+            const input = document.getElementById(this.dataset.target);
+            const icon = this.querySelector("i");
+            const isHidden = input.type === "password";
+
+            input.type = isHidden ? "text" : "password";
+            icon.className = isHidden ? "bi bi-eye-slash" : "bi bi-eye";
+        });
+    });
+
+    /* PROSES REGISTRASI */
+    registerForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        hideAlert("registerAlert");
+
+        const nameInput = document.getElementById("registerName");
+        const emailInput = document.getElementById("registerEmail");
+        const passwordInput = document.getElementById("registerPassword");
+        const confirmInput = document.getElementById("registerConfirm");
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim().toLowerCase();
+        const password = passwordInput.value;
+        const confirm = confirmInput.value;
+
+        const emailFeedback = document.getElementById("registerEmailFeedback");
+        emailFeedback.textContent = "Masukkan email yang valid.";
+
+        const validName = setValid(nameInput, name.length >= 3);
+        const validEmail = setValid(emailInput, isValidEmail(email));
+        const validPassword = setValid(passwordInput, password.length >= 6);
+        const validConfirm = setValid(confirmInput, confirm !== "" && confirm === password);
+
+        if (!validName || !validEmail || !validPassword || !validConfirm) {
+            return;
+        }
+
+        const users = getUsers();
+        const emailUsed = users.some(function(user) {
+            return user.email === email;
+        });
+
+        if (emailUsed) {
+            setValid(emailInput, false);
+            emailFeedback.textContent = "Email ini sudah dipakai.";
+            showAlert("registerAlert",
+                      "Email sudah terdaftar. Silakan gunakan email lain atau login.",
+                      "danger");
+            return;
+        }
+
+        users.push({
+            name: name,
+            email: email,
+            password: password,
+            role: "user",
+            createdAt: new Date().toISOString(),
+            loginCount: 0,
+            lastLogin: null
+        });
+        saveUsers(users);
+
+        /* Setelah daftar, arahkan ke modal login dengan email terisi */
+        registerModalElement.addEventListener("hidden.bs.modal", function() {
+            document.getElementById("loginEmail").value = email;
+            showAlert("loginAlert",
+                      "Registrasi berhasil! Silakan login dengan akun baru Anda.",
+                      "success");
+            bootstrap.Modal.getOrCreateInstance(loginModalElement).show();
+        }, { once: true });
+
+        bootstrap.Modal.getOrCreateInstance(registerModalElement).hide();
+    });
+
+    /* PROSES LOGIN */
+    loginForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        hideAlert("loginAlert");
+
+        const emailInput = document.getElementById("loginEmail");
+        const passwordInput = document.getElementById("loginPassword");
+
+        const email = emailInput.value.trim().toLowerCase();
+        const password = passwordInput.value;
+
+        const validEmail = setValid(emailInput, isValidEmail(email));
+        const validPassword = setValid(passwordInput, password !== "");
+
+        if (!validEmail || !validPassword) {
+            return;
+        }
+
+        const users = getUsers();
+        const user = users.find(function(item) {
+            return item.email === email && item.password === password;
+        });
+
+        if (!user) {
+            addLoginLog("-", email, false);   // catat login gagal
+            emailInput.classList.remove("is-valid");
+            passwordInput.classList.remove("is-valid");
+            showAlert("loginAlert", "Email atau password salah.", "danger");
+            return;
+        }
+
+        /* Catat jumlah login & waktu login terakhir */
+        user.loginCount = (user.loginCount || 0) + 1;
+        user.lastLogin = new Date().toISOString();
+        saveUsers(users);
+        addLoginLog(user.name, user.email, true);
+
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
+            name: user.name,
+            email: user.email,
+            role: user.role || "user"
+        }));
+
+        bootstrap.Modal.getOrCreateInstance(loginModalElement).hide();
+        updateNavbar();
+        renderLikes();
+        showToast("Selamat datang, " + user.name + "!");
+    });
+
+    /* PROSES LOGOUT */
+    document.getElementById("logoutBtn").addEventListener("click", function() {
+        localStorage.removeItem(SESSION_KEY);
+        updateNavbar();
+        renderLikes();
+        showToast("Anda berhasil logout.");
+    });
+
+    /* =====================================================
+       FITUR LIKE PER FILM
+       Setiap user (harus login) bisa memberi 1 like per film.
+       Klik lagi untuk membatalkan like.
+       Data: { idFilm: [email user yang like, ...] }
+       ===================================================== */
+    function getLikes() {
+        return JSON.parse(localStorage.getItem(LIKES_KEY)) || {};
+    }
+
+    function saveLikes(likes) {
+        localStorage.setItem(LIKES_KEY, JSON.stringify(likes));
+    }
+
+    /* Mengambil judul film dari kartu tempat tombol like berada */
+    function getMovieTitle(movieId) {
+        const button = document.querySelector('.like-btn[data-movie="' + movieId + '"]');
+        const card = button.closest(".movie-card, .coming-card");
+        return card.querySelector("h5").textContent.trim();
+    }
+
+    /* Menampilkan jumlah like & status tombol di semua kartu */
+    function renderLikes() {
+        const likes = getLikes();
+        const user = getCurrentUser();
+
+        document.querySelectorAll(".like-btn").forEach(function(button) {
+            const likedBy = likes[button.dataset.movie] || [];
+            const liked = !!user && likedBy.includes(user.email);
+
+            button.querySelector(".like-count").textContent = likedBy.length;
+            button.classList.toggle("liked", liked);
+            button.querySelector("i").className = liked ? "bi bi-heart-fill" : "bi bi-heart";
+        });
+    }
+
+    document.querySelectorAll(".like-btn").forEach(function(button) {
+        button.addEventListener("click", function() {
+            const user = getCurrentUser();
+
+            /* Harus login dulu sebelum memberi like */
+            if (!user) {
+                showToast("Silakan login terlebih dahulu untuk memberi like.");
+                bootstrap.Modal.getOrCreateInstance(loginModalElement).show();
+                return;
+            }
+
+            const likes = getLikes();
+            const movieId = this.dataset.movie;
+            const likedBy = likes[movieId] || [];
+            const index = likedBy.indexOf(user.email);
+
+            if (index === -1) {
+                likedBy.push(user.email);       // tambah like
+            } else {
+                likedBy.splice(index, 1);       // batal like
+            }
+
+            likes[movieId] = likedBy;
+            saveLikes(likes);
+            renderLikes();
+        });
+    });
+
+    /* =====================================================
+       DASHBOARD ADMIN (MONITORING)
+       Hanya bisa dibuka oleh akun dengan role "admin".
+       ===================================================== */
+    const adminModalElement = document.getElementById("adminModal");
+
+    /* Format tanggal ke gaya Indonesia */
+    function formatDate(iso) {
+        if (!iso) {
+            return "-";
+        }
+        return new Date(iso).toLocaleString("id-ID", {
+            day: "2-digit", month: "short", year: "numeric",
+            hour: "2-digit", minute: "2-digit"
+        });
+    }
+
+    function isToday(iso) {
+        return !!iso && new Date(iso).toDateString() === new Date().toDateString();
+    }
+
+    /* Membuat satu baris tabel dari array teks */
+    function createRow(cells) {
+        const row = document.createElement("tr");
+        cells.forEach(function(cell) {
+            const td = document.createElement("td");
+            if (cell instanceof HTMLElement) {
+                td.appendChild(cell);
+            } else {
+                td.textContent = cell;
+            }
+            row.appendChild(td);
+        });
+        return row;
+    }
+
+    function createBadge(text, color) {
+        const badge = document.createElement("span");
+        badge.className = "badge bg-" + color;
+        badge.textContent = text;
+        return badge;
+    }
+
+    function emptyRow(colspan, text) {
+        const row = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = colspan;
+        td.className = "text-center text-secondary";
+        td.textContent = text;
+        row.appendChild(td);
+        return row;
+    }
+
+    function renderAdminDashboard() {
+        const users = getUsers();
+        const log = getLoginLog();
+        const likes = getLikes();
+
+        const successLogins = log.filter(function(item) { return item.success; });
+
+        /* Kartu statistik */
+        document.getElementById("statUsers").textContent = users.length;
+        document.getElementById("statLogins").textContent = successLogins.length;
+        document.getElementById("statToday").textContent =
+            successLogins.filter(function(item) { return isToday(item.time); }).length;
+        document.getElementById("statFailed").textContent =
+            log.filter(function(item) { return !item.success; }).length;
+        document.getElementById("statRegisters").textContent =
+            users.filter(function(user) { return isToday(user.createdAt); }).length;
+
+        /* Like per film, diurutkan dari yang terbanyak */
+        const likeList = [];
+        document.querySelectorAll(".like-btn").forEach(function(button) {
+            const movieId = button.dataset.movie;
+            likeList.push({
+                title: getMovieTitle(movieId),
+                count: (likes[movieId] || []).length
+            });
+        });
+        likeList.sort(function(a, b) { return b.count - a.count; });
+
+        const totalLikes = likeList.reduce(function(sum, item) {
+            return sum + item.count;
+        }, 0);
+        document.getElementById("statLikes").textContent = totalLikes;
+        document.getElementById("statTopMovie").textContent =
+            totalLikes > 0 ? likeList[0].title + " (" + likeList[0].count + " like)" : "-";
+
+        /* Tabel pengguna */
+        const userBody = document.getElementById("userTableBody");
+        userBody.replaceChildren();
+        users.forEach(function(user, i) {
+            const role = user.role === "admin"
+                ? createBadge("Admin", "warning text-dark")
+                : createBadge("User", "secondary");
+            userBody.appendChild(createRow([
+                i + 1, user.name, user.email, role,
+                formatDate(user.createdAt), user.loginCount || 0, formatDate(user.lastLogin)
+            ]));
+        });
+
+        /* Tabel riwayat login (20 terbaru) */
+        const logBody = document.getElementById("loginLogBody");
+        logBody.replaceChildren();
+        const recent = log.slice(-20).reverse();
+        if (recent.length === 0) {
+            logBody.appendChild(emptyRow(4, "Belum ada riwayat login."));
+        }
+        recent.forEach(function(item) {
+            const status = item.success
+                ? createBadge("Berhasil", "success")
+                : createBadge("Gagal", "danger");
+            logBody.appendChild(createRow([formatDate(item.time), item.name, item.email, status]));
+        });
+
+        /* Tabel like per film */
+        const likeBody = document.getElementById("likeTableBody");
+        likeBody.replaceChildren();
+        likeList.forEach(function(item) {
+            likeBody.appendChild(createRow([item.title, item.count]));
+        });
+    }
+
+    /* Tombol "Dashboard Admin" di menu user */
+    document.getElementById("openAdminBtn").addEventListener("click", function() {
+        bootstrap.Modal.getOrCreateInstance(adminModalElement).show();
+    });
+
+    /* Cek ulang hak akses setiap kali dashboard dibuka */
+    adminModalElement.addEventListener("show.bs.modal", function(event) {
+        const user = getCurrentUser();
+        if (!user || user.role !== "admin") {
+            event.preventDefault();
+            showToast("Akses ditolak. Halaman ini khusus admin.");
+            return;
+        }
+        renderAdminDashboard();
+    });
+
+    document.getElementById("clearLogBtn").addEventListener("click", function() {
+        localStorage.removeItem(LOG_KEY);
+        renderAdminDashboard();
+        showToast("Riwayat login dihapus.");
+    });
+
+    /* Saat logout, tutup dashboard jika sedang terbuka */
+    document.getElementById("logoutBtn").addEventListener("click", function() {
+        bootstrap.Modal.getOrCreateInstance(adminModalElement).hide();
+    });
+
+    /* Saat halaman pertama kali dibuka */
+    ensureAdminAccount();
+    updateNavbar();
+    renderLikes();
+</script>
+
+</body>
+</html>
