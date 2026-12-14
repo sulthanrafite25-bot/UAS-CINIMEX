@@ -1,0 +1,85 @@
+FITUR LOGIN & REGISTRASI - CINIMEX
+==================================
+
+Yang ditambahkan (semua di index.html):
+1. Tombol "Login" di navbar (sebelah tombol search).
+2. Modal Registrasi: Nama Lengkap, Email, Password, Konfirmasi Password.
+3. Modal Login: Email dan Password.
+4. Validasi form:
+   - Nama minimal 3 karakter
+   - Format email harus benar (contoh: nama@email.com)
+   - Password minimal 6 karakter
+   - Konfirmasi password harus sama
+   - Email yang sudah terdaftar tidak bisa dipakai lagi
+   - Login gagal jika email/password salah
+5. Tombol ikon mata untuk melihat/menyembunyikan password.
+6. Setelah login, tombol Login berubah menjadi nama user, dengan menu
+   dropdown berisi email dan tombol Logout.
+7. Status login tetap tersimpan walaupun halaman di-refresh.
+8. Notifikasi (toast) "Selamat datang, ..." dan "Anda berhasil logout."
+
+Cara kerja:
+- Website ini statis (HTML, CSS, JavaScript, Bootstrap) tanpa server/database,
+  jadi data akun disimpan di localStorage browser:
+    cinimexUsers    -> daftar akun yang sudah daftar
+    cinimexLoggedIn -> akun yang sedang login
+- Komponen yang dipakai: Modal, Form Validation, Dropdown, Toast (Bootstrap 5.3.3).
+
+Catatan:
+- localStorage hanya untuk simulasi tugas. Password tersimpan apa adanya di
+  browser, jadi website sungguhan tetap butuh server dan password terenkripsi.
+- Data akun hanya ada di browser yang dipakai saat mendaftar.
+- Untuk menghapus semua akun: buka DevTools (F12) > Application >
+  Local Storage, lalu hapus data cinimexUsers.
+
+Perbaikan kecil:
+- Gambar poster di modal detail The Batman sebelumnya tidak muncul karena
+  salah ketik nama file "batman.webpS", sudah diperbaiki menjadi "batman.webp".
+
+
+=====================================================
+TAMBAHAN VERSI 2
+=====================================================
+
+1. FILM BARU
+   - Now Playing (+4): Oppenheimer, Interstellar, Top Gun: Maverick,
+     Avatar: The Way of Water. Lengkap dengan modal detail, trailer YouTube,
+     dan bisa dicari lewat fitur Search.
+   - Coming Soon (+4): Ocean Deep, Red Horizon, Silent Echo, Galaxy Rangers.
+   - Tombol filter genre baru: Drama.
+   - Poster film baru masih berupa gambar sederhana (judul di atas warna
+     gradasi). Untuk memakai poster asli, simpan gambar dengan nama file
+     yang sama (contoh: "oppenheimer.webp") lalu timpa file lama.
+
+2. FITUR LIKE PER FILM
+   - Setiap kartu film (Now Playing & Coming Soon) punya tombol hati + jumlah like.
+   - Harus login dulu. Jika belum login, form login otomatis muncul.
+   - 1 akun = 1 like per film. Klik lagi untuk membatalkan like.
+   - Data disimpan di localStorage dengan nama "cinimexLikes".
+
+3. KONTAK DI FOOTER (kanan bawah)
+   - Ikon Email, Instagram, YouTube, Facebook.
+   - Email memakai "mailto:" sehingga langsung membuka aplikasi email.
+   - IG/YouTube/Facebook terbuka di tab baru.
+   - Alamat masih contoh (cinimex@gmail.com, instagram.com/cinimex, dll).
+     Ganti di index.html, cari komentar:
+     "GANTI alamat di bawah ini dengan email & akun media sosial asli"
+
+4. DASHBOARD ADMIN (MONITORING)
+   - Akun admin bawaan:  Email    : admin@cinimex.com
+                         Password : admin123
+   - Setelah login sebagai admin, klik nama di navbar > "Dashboard Admin".
+   - Menu ini TIDAK muncul untuk user biasa, dan dashboard menolak dibuka
+     jika yang login bukan admin.
+   - Isi dashboard:
+       * Total pengguna, total login, login hari ini, login gagal,
+         registrasi hari ini, total like, film paling disukai
+       * Daftar pengguna (nama, email, role, tanggal daftar,
+         jumlah login, login terakhir)
+       * Riwayat 20 login terbaru (berhasil / gagal) + tombol hapus riwayat
+       * Jumlah like per film (urut dari terbanyak)
+   - Data riwayat login disimpan di localStorage "cinimexLoginLog".
+
+Catatan: karena tanpa server, data monitoring hanya mencatat aktivitas di
+browser yang sama (bukan dari semua pengunjung internet). Pengecekan admin
+juga hanya simulasi di sisi browser.
